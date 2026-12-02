@@ -104,10 +104,13 @@ interface ClientToServer {
 
 const signals = Network.make_signals<ServerToClient, ClientToServer>();
 
-signals.MakeServer().Announcement.fire_to_all_clients("Welcome!");
-signals.MakeClient().Announcement.connect_client((message) => print(message));
-signals.MakeClient().RequestAnnouncement.fire_to_server();
-signals.MakeServer().RequestAnnouncement.connect_server((player) => {
+const serverSignals = signals.MakeServer();
+const clientSignals = signals.MakeClient();
+
+serverSignals.Announcement.fire_to_all_clients("Welcome!");
+clientSignals.Announcement.connect_client((message) => print(message));
+clientSignals.RequestAnnouncement.fire_to_server();
+serverSignals.RequestAnnouncement.connect_server((player) => {
 	print(`${player.Name} requested an announcement`);
 });
 ```
